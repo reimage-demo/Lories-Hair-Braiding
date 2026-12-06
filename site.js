@@ -1,11 +1,3 @@
-const toggle = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('#navigation');
-function closeMenu() { navigation?.classList.remove('open'); toggle?.setAttribute('aria-expanded', 'false'); toggle?.setAttribute('aria-label', 'Open navigation'); }
-toggle?.addEventListener('click', () => { const open = navigation.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation'); });
-navigation?.addEventListener('click', event => { if(event.target.closest('a')) closeMenu(); });
-document.addEventListener('keydown', event => { if(event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { closeMenu(); toggle.focus(); } });
-window.matchMedia('(max-width: 700px)').addEventListener('change', closeMenu);
-document.addEventListener('click', event => { if (!event.target.closest('.header')) closeMenu(); });
 document.querySelectorAll('[data-post]').forEach(button => {
   button.addEventListener('click', () => {
     const frame = document.createElement('iframe');
