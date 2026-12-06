@@ -102,9 +102,13 @@ function setupNavigation() {
       const desktop = profiles();
       desktop.classList.add('mn-desktop-profiles');
       const desktopAction = navigation.querySelector(settings.action) || (header.contains(action) && action);
-      if (desktopAction) desktopAction.before(desktop);
-      else if (navigation.classList.contains('mn-hidden')) bar.append(desktop);
-      else navigation.append(desktop);
+      if (desktopAction) {
+        const controls = document.createElement('div');
+        controls.className = 'mn-desktop-actions';
+        desktopAction.before(controls);
+        controls.append(desktop, desktopAction);
+
+      } else bar.append(desktop);
     }
   }
   const root = document.documentElement;

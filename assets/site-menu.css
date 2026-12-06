@@ -42,3 +42,8 @@ html body .mn-header .mn-trigger {position:static;display:flex!important;flex-di
 .mn-fallback .mn-brand img {height:44px;width:auto;display:block}
 }
 @media(min-width:700.001px){.mn-header .mn-trigger,.mn-fallback {display:none!important}}
+
+@media (min-width:701px) {
+  .mn-header .mn-desktop-actions {display:flex;align-items:center;gap:8px;pointer-events:auto;white-space:nowrap}
+  .mn-header .mn-desktop-actions {position:absolute;right:0;top:50%;transform:translateY(-50%)}
+}
