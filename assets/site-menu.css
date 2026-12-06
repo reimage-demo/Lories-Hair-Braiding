@@ -47,3 +47,14 @@ html body .mn-header .mn-trigger {position:static;display:flex!important;flex-di
   .mn-header .mn-desktop-actions {display:flex;align-items:center;gap:8px;pointer-events:auto;white-space:nowrap}
   .mn-header .mn-desktop-actions {position:absolute;right:0;top:50%;transform:translateY(-50%)}
 }
+
+/* Desktop navigation hover follows RentMeCT's text-color treatment. */
+@media (min-width: 701px) and (hover: hover) and (pointer: fine) {
+  :is(header .mn-desktop > a:not(.button)):hover:not(:focus-visible) {
+    color: var(--gold, #96702d) !important;
+    background: transparent !important;
+    text-decoration: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+}
